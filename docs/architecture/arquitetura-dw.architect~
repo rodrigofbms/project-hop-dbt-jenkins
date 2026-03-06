@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<architect-project version="1.0" appversion="1.0.9">
+ <project-name>arquitetura-dw</project-name>
+ <print-settings numCopies="1" zoom="1.0" pageNumbersPrinted="true" orientation="1" paperWidth="612.0" paperHeight="792.0" leftBorder="50.0" rightBorder="50.0" topBorder="50.0" bottomBorder="50.0" />
+ <project-data-sources>
+  <data-source id="DS0">
+   <property key="Logical" value="Modelo de Dados" />
+  </data-source>
+ </project-data-sources>
+ <source-databases>
+ </source-databases>
+ <target-database id="ppdb" dbcs-ref="DS0">
+  <table id="TAB1" populated="true" UUID="5a4c63c7-c149-4247-bb90-2809a5a9646a" name="fato_venda" objectType="TABLE" physicalName="fato_venda" >
+   <remarks></remarks>
+   <folder id="FOLTAB11" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL2" populated="true" UUID="6b60bd14-6e58-49b5-bada-da28341ea65f" autoIncrement="true" autoIncrementSequenceName="fato_venda_pk_venda_seq" defaultValue="" name="pk_venda" nullable="0" physicalName="pk_venda" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da fato venda</remarks>
+    </column>
+    <column id="COL3" populated="true" UUID="38b7d458-3729-4926-af1a-e20de9a53213" autoIncrement="false" autoIncrementSequenceName="fato_venda_sk_promocao_seq" defaultValue="" name="sk_promocao" nullable="0" physicalName="sk_promocao" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave estrangeira da dimensão promoção</remarks>
+    </column>
+    <column id="COL4" populated="true" UUID="fc855333-57ae-4c4f-8059-6c09be7fecf3" autoIncrement="false" autoIncrementSequenceName="fato_venda_sk_tempo_seq" defaultValue="" name="sk_tempo" nullable="0" physicalName="sk_tempo" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave estrangeira da dimensão tempo</remarks>
+    </column>
+    <column id="COL5" populated="true" UUID="57a7f3ad-aeef-4cef-a12d-3b642fd45481" autoIncrement="false" autoIncrementSequenceName="fato_venda_sk_territorio_seq" defaultValue="" name="sk_territorio" nullable="0" physicalName="sk_territorio" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da dimensão território</remarks>
+    </column>
+    <column id="COL6" populated="true" UUID="733020f7-c2f4-4769-b361-2516800c8d36" autoIncrement="false" autoIncrementSequenceName="fato_venda_sk_moeda_seq" defaultValue="" name="sk_moeda_cambio" nullable="0" physicalName="sk_moeda_cambio" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave estrangeira da dimensão moeda</remarks>
+    </column>
+    <column id="COL7" populated="true" UUID="b23fa1b0-789c-480d-b3fb-abe4fe427cc4" autoIncrement="false" autoIncrementSequenceName="fato_venda_sk_cartao_credito_seq" defaultValue="" name="sk_cartao_credito" nullable="0" physicalName="sk_cartao_credito" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave estrangeira da dimensão cartao_credito</remarks>
+    </column>
+    <column id="COL8" populated="true" UUID="fcfc9b03-c22b-44c4-ba92-9ceb583fae0a" autoIncrement="false" autoIncrementSequenceName="fato_venda_sk_cliente_seq" defaultValue="" name="sk_cliente" nullable="0" physicalName="sk_cliente" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave estrangeira da dimensão cliente</remarks>
+    </column>
+    <column id="COL9" populated="true" UUID="38302e3d-99a5-41a9-a0ef-bf0661faf8f7" autoIncrement="false" autoIncrementSequenceName="fato_venda_sk_motivo_venda_seq" defaultValue="" name="sk_motivo_venda" nullable="0" physicalName="sk_motivo_venda" precision="0" referenceCount="2" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave estrangeira da tabela motivo_venda</remarks>
+    </column>
+    <column id="COL10" populated="true" UUID="4e17594c-ee73-40c6-b120-8efd66916e39" autoIncrement="false" autoIncrementSequenceName="fato_venda_nk_venda_seq" defaultValue="" name="nk_venda" nullable="0" physicalName="nk_venda" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da tabela de origem (salesorderid)</remarks>
+    </column>
+    <column id="COL11" populated="true" UUID="1c4f6df7-3779-4ddd-b2f2-d58e8dc67401" autoIncrement="false" autoIncrementSequenceName="fato_venda_nk_detalhe_venda_seq" defaultValue="" name="nk_detalhe_venda" nullable="0" physicalName="nk_detalhe_venda" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da tabela de origem da detalhe venda (salesorderdetailid)</remarks>
+    </column>
+    <column id="COL12" populated="true" UUID="380d2cf8-9d89-42b8-9703-826237f588ee" autoIncrement="false" autoIncrementSequenceName="fato_venda_nk_produto_seq" defaultValue="" name="nk_produto" nullable="0" physicalName="nk_produto" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave da tabela de produto (productid)</remarks>
+    </column>
+    <column id="COL13" populated="true" UUID="fdec6d29-bad5-48fa-9bfe-43ac23bf9003" autoIncrement="false" autoIncrementSequenceName="fato_venda_preco_unitario_produto_seq" defaultValue="" name="preco_unitario_produto" nullable="0" physicalName="preco_unitario_produto" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
+     <remarks>Preço unitário do produto vendido (unitprice)</remarks>
+    </column>
+    <column id="COL14" populated="true" UUID="7166aa9d-ba1c-4234-a1ff-31cdc6fec3c7" autoIncrement="false" autoIncrementSequenceName="fato_venda_preco_desconto_produto_seq" defaultValue="" name="preco_desconto_produto" nullable="0" physicalName="preco_desconto_produto" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
+     <remarks>Valor depois do desconto no preço unitário do produto (unitpricediscount)</remarks>
+    </column>
+    <column id="COL15" populated="true" UUID="b761797b-e7e2-494b-a7b9-22e16c7d12ec" autoIncrement="false" autoIncrementSequenceName="fato_venda_qtd_produto_seq" defaultValue="" name="qtd_produto" nullable="0" physicalName="qtd_produto" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="5" userDefinedTypeUUID="69fb547f-e14c-4748-9746-4c0e9e94eb52" >
+     <remarks>Quantidade do produto vendido (orderqty)</remarks>
+    </column>
+    <column id="COL16" populated="true" UUID="8936f1f0-eec4-4b45-9fb0-17cc772d2955" autoIncrement="false" autoIncrementSequenceName="fato_venda_subtotal_seq" defaultValue="" name="subtotal" nullable="0" physicalName="subtotal" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
+     <remarks>Subtotal da venda (subtotal)</remarks>
+    </column>
+    <column id="COL17" populated="true" UUID="0fae80d8-9bd0-4ea3-8220-89b240138b34" autoIncrement="false" autoIncrementSequenceName="fato_venda_taxa_seq" defaultValue="" name="taxa" nullable="0" physicalName="taxa" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
+     <remarks>Valor total das taxas da venda (taxamt)</remarks>
+    </column>
+    <column id="COL18" populated="true" UUID="832a9cf1-0ebf-45c0-b6e9-7e2c2a407808" autoIncrement="false" autoIncrementSequenceName="fato_venda_frete_seq" defaultValue="" name="frete" nullable="0" physicalName="frete" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
+     <remarks>valor total do frete da venda (Freight)</remarks>
+    </column>
+    <column id="COL19" populated="true" UUID="1ca7bbd6-086d-4870-8781-f41e39e62d18" autoIncrement="false" autoIncrementSequenceName="fato_venda_total_venda_seq" defaultValue="" name="total_venda" nullable="0" physicalName="total_venda" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
+     <remarks>Valor total da venda (totaldue)</remarks>
+    </column>
+    <column id="COL20" populated="true" UUID="266cad11-dc36-45bc-8519-258a20a6bb75" autoIncrement="false" autoIncrementSequenceName="fato_venda_data_pedido_seq" defaultValue="" name="data_pedido" nullable="0" physicalName="data_pedido" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks>Data do pedido da venda (orderdate)</remarks>
+    </column>
+    <column id="COL21" populated="true" UUID="3f4ba8f4-25e0-4255-b38f-0c9a9eaea8b9" autoIncrement="false" autoIncrementSequenceName="fato_venda_data_envio_seq" defaultValue="" name="data_envio" nullable="0" physicalName="data_envio" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks>Data de envio da venda (shipdate)</remarks>
+    </column>
+    <column id="COL22" populated="true" UUID="90f526f0-9c8f-4bd6-bba2-04e47ebb593b" autoIncrement="false" autoIncrementSequenceName="fato_venda_data_entrega_seq" defaultValue="" name="data_entrega" nullable="0" physicalName="data_entrega" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks>Data de entrega da venda (duedate)</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB13" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB12" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB14" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX23" populated="true" UUID="d84a9496-cdde-4b53-96e2-ea0dc85d7611" clustered="false" name="fato_venda_pk" physicalName="fato_venda_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC24" populated="true" UUID="c332e801-c89b-4baf-ab1c-f51b8b97ff1d" ascendingOrDescending="UNSPECIFIED" column-ref="COL2" name="pk_venda" physicalName="pk_venda" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB25" populated="true" UUID="d1680273-416d-4614-b0d5-830b72277686" name="dim_motivo_venda" objectType="TABLE" physicalName="dim_motivo_venda" >
+   <remarks></remarks>
+   <folder id="FOLTAB251" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL26" populated="true" UUID="bfb8ffa0-c437-47d5-a2b7-07a3b4540e41" autoIncrement="true" autoIncrementSequenceName="dim_motivo_venda_sk_motivo_venda_seq" defaultValue="" name="sk_motivo_venda" nullable="0" physicalName="sk_motivo_venda" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave substituta da tabela motivo venda</remarks>
+    </column>
+    <column id="COL27" populated="true" UUID="196dac94-0d6c-4515-a94a-53287a32acef" autoIncrement="false" autoIncrementSequenceName="dim_motivo_venda_nk_motivo_venda_seq" defaultValue="" name="nk_motivo_venda" nullable="0" physicalName="nk_motivo_venda" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da tabela (salesreasonid)</remarks>
+    </column>
+    <column id="COL28" populated="true" UUID="48d8b26e-44d6-4967-9713-27fd5b58b894" autoIncrement="false" autoIncrementSequenceName="dim_motivo_venda_nome_motivo_seq" defaultValue="" name="nome_motivo" nullable="1" physicalName="nome_motivo" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Nome do motivo da venda (name)</remarks>
+    </column>
+    <column id="COL29" populated="true" UUID="4950da66-922c-407a-a5d4-af4a231432e5" autoIncrement="false" autoIncrementSequenceName="dim_motivo_venda_tipo_motivo_seq" defaultValue="" name="tipo_motivo" nullable="1" physicalName="tipo_motivo" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Tipo do motivo da venda (reasontype)</remarks>
+    </column>
+    <column id="COL30" populated="true" UUID="8c5abc82-5772-4abb-8fbb-9b3af4f46dfc" autoIncrement="false" autoIncrementSequenceName="dim_motivo_venda_data_carga_seq" defaultValue="" name="data_carga" nullable="0" physicalName="data_carga" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks>Data da carga da dimensão</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB253" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB252" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB254" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX31" populated="true" UUID="c1b3f6e3-0d57-445e-a41a-2fd32ab14030" clustered="false" name="dim_motivo_venda_pk" physicalName="dim_motivo_venda_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC32" populated="true" UUID="cc9f86d0-dfa5-4a80-9390-f46578499718" ascendingOrDescending="UNSPECIFIED" column-ref="COL26" name="sk_motivo_venda" physicalName="sk_motivo_venda" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB33" populated="true" UUID="8709ecbf-4beb-4817-8ff5-625305800a53" name="dim_cliente" objectType="TABLE" physicalName="dim_cliente" >
+   <remarks></remarks>
+   <folder id="FOLTAB331" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL34" populated="true" UUID="874e5671-c629-4310-9a9a-d6510f578b41" autoIncrement="false" autoIncrementSequenceName="dim_cliente_sk_cliente_seq" defaultValue="" name="sk_cliente" nullable="0" physicalName="sk_cliente" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave substituda da dimensão</remarks>
+    </column>
+    <column id="COL35" populated="true" UUID="c4d2efe8-0ec9-4f3d-a751-c5253ffd3d18" autoIncrement="false" autoIncrementSequenceName="dim_cliente_nk_cliente_seq" defaultValue="" name="nk_cliente" nullable="0" physicalName="nk_cliente" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da tabela de origem (customerid)</remarks>
+    </column>
+    <column id="COL36" populated="true" UUID="9f187fc0-c2c3-4971-9863-74d7d9ecfc79" autoIncrement="false" autoIncrementSequenceName="dim_cliente_nome_loja_seq" defaultValue="" name="nome_loja" nullable="1" physicalName="nome_loja" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Nome da loja que é cliente da tabela store (name)</remarks>
+    </column>
+    <column id="COL37" populated="true" UUID="c1c70a18-9918-4fcd-a673-9daaf4fb9125" autoIncrement="false" autoIncrementSequenceName="dim_cliente_nome_territorio_seq" defaultValue="" name="nome_territorio" nullable="1" physicalName="nome_territorio" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Nome do território do cliente</remarks>
+    </column>
+    <column id="COL38" populated="true" UUID="6be0fd64-62ee-44b8-b9e5-81f45c71b0f4" autoIncrement="false" autoIncrementSequenceName="dim_cliente_data_carga_seq" defaultValue="" name="data_carga" nullable="0" physicalName="data_carga" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks>Data da carga da dimensão</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB333" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB332" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB334" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX39" populated="true" UUID="74fe9630-c7f6-4554-9093-82bd6226c982" clustered="false" name="dim_cliente_pk" physicalName="dim_cliente_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC40" populated="true" UUID="2fe46063-33de-4e3d-bcf5-87047d17f2e1" ascendingOrDescending="UNSPECIFIED" column-ref="COL34" name="sk_cliente" physicalName="sk_cliente" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB41" populated="true" UUID="e1c411f6-66d5-4db3-8fe0-2e59a7014e8a" name="dim_cartao_credito" objectType="TABLE" physicalName="dim_cartao_credito" >
+   <remarks></remarks>
+   <folder id="FOLTAB411" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL42" populated="true" UUID="298547cc-fa07-484f-b45f-a934421c6c66" autoIncrement="false" autoIncrementSequenceName="dim_cartao_credito_sk_cartao_credito_seq" defaultValue="" name="sk_cartao_credito" nullable="0" physicalName="sk_cartao_credito" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave susbtituta da dimensão cartão de crédito</remarks>
+    </column>
+    <column id="COL43" populated="true" UUID="89f29c58-b98f-42ae-bb33-14e8b0f949fd" autoIncrement="false" autoIncrementSequenceName="dim_cartao_credito_nk_cartao_credito_seq" defaultValue="" name="nk_cartao_credito" nullable="0" physicalName="nk_cartao_credito" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primaria da tabela de origem (creditcardid)</remarks>
+    </column>
+    <column id="COL44" populated="true" UUID="310271c7-c388-468a-ad90-913a584751d8" autoIncrement="false" autoIncrementSequenceName="dim_cartao_credito_tipo_cartao_seq" defaultValue="" name="tipo_cartao" nullable="1" physicalName="tipo_cartao" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Tipo do cartão (cardtype)</remarks>
+    </column>
+    <column id="COL45" populated="true" UUID="f8573f5e-7f53-47e7-a4f1-6f6de2dcd981" autoIncrement="false" autoIncrementSequenceName="dim_cartao_credito_data_carga_seq" defaultValue="" name="data_carga" nullable="0" physicalName="data_carga" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks>Data da carga da dimensão</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB413" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB412" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB414" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX46" populated="true" UUID="8c05a179-98c0-4b8e-a200-076e0957e3fb" clustered="false" name="dim_cartao_credito_pk" physicalName="dim_cartao_credito_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC47" populated="true" UUID="7eb17072-9bd0-4b75-ac5f-a2a23de0d307" ascendingOrDescending="UNSPECIFIED" column-ref="COL42" name="sk_cartao_credito" physicalName="sk_cartao_credito" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB48" populated="true" UUID="6860015b-87b9-4cdb-aef5-69c2b2ec2880" name="dim_moeda" objectType="TABLE" physicalName="dim_moeda" >
+   <remarks></remarks>
+   <folder id="FOLTAB481" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL49" populated="true" UUID="5ffafd70-da66-470c-868b-6cbe52413d43" autoIncrement="true" autoIncrementSequenceName="dim_moeda_sk_moeda_cambio_seq" defaultValue="" name="sk_moeda_cambio" nullable="0" physicalName="sk_moeda_cambio" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave substituta da dimensão moeda cambio</remarks>
+    </column>
+    <column id="COL50" populated="true" UUID="1c9ab279-2503-4153-8b7d-57ddef4d34d6" autoIncrement="false" autoIncrementSequenceName="dim_moeda_nk_moeda_cambio_seq" defaultValue="" name="nk_moeda_cambio" nullable="0" physicalName="nk_moeda_cambio" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da tabela de origem (currencyrateid)</remarks>
+    </column>
+    <column id="COL51" populated="true" UUID="b77c89f6-5730-4ab3-9ee9-241241c3a5be" autoIncrement="false" autoIncrementSequenceName="dim_moeda_moeda_origem_seq" defaultValue="" name="moeda_origem" nullable="1" physicalName="moeda_origem" precision="3" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Moeda de origem da conversão (fromcurrencycode)</remarks>
+    </column>
+    <column id="COL52" populated="true" UUID="d8e6aae1-2a59-4e0c-b333-4d8a8d3df54c" autoIncrement="false" autoIncrementSequenceName="dim_moeda_moeda_destino_seq" defaultValue="" name="moeda_destino" nullable="1" physicalName="moeda_destino" precision="3" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Moeda de destino da conversão (tocurrencycode)</remarks>
+    </column>
+    <column id="COL53" populated="true" UUID="ae6605bd-015e-4ecc-ab06-7b5db7da18f8" autoIncrement="false" autoIncrementSequenceName="dim_moeda_pais_destino_seq" defaultValue="" name="pais_destino" nullable="1" physicalName="pais_destino" precision="3" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>País da moeda de destino (countryregioncode)</remarks>
+    </column>
+    <column id="COL54" populated="true" UUID="2491aed3-b5ba-41a2-a1ab-9cd2c19dff42" autoIncrement="false" autoIncrementSequenceName="dim_moeda_valor_conversao_seq" defaultValue="" name="valor_conversao" nullable="1" physicalName="valor_conversao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
+     <remarks>Valor da taxa de conversão da moeda de origem para a moeda de destino (averagerate)</remarks>
+    </column>
+    <column id="COL55" populated="true" UUID="6024e0fa-77e1-4cb6-8ea8-56b949ce6d2c" autoIncrement="false" autoIncrementSequenceName="dim_moeda_data_carga_seq" defaultValue="" name="data_carga" nullable="0" physicalName="data_carga" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks>Data da carga da dimensão</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB483" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB482" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB484" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX56" populated="true" UUID="8bea9660-ec2d-4c22-b494-8174a8677fd5" clustered="false" name="dim_moeda_pk" physicalName="dim_moeda_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC57" populated="true" UUID="44b3fc39-3dbf-49a1-9561-16281beb9d0b" ascendingOrDescending="UNSPECIFIED" column-ref="COL49" name="sk_moeda_cambio" physicalName="sk_moeda_cambio" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB58" populated="true" UUID="6d2ef28c-bcec-4288-8d56-63e082f82f16" name="dim_territorio" objectType="TABLE" physicalName="dim_territorio" >
+   <remarks></remarks>
+   <folder id="FOLTAB581" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL59" populated="true" UUID="0ede5b12-479d-4413-8269-ad109f7e38c7" autoIncrement="true" autoIncrementSequenceName="dim_territorio_sk_territorio_seq" defaultValue="" name="sk_territorio" nullable="0" physicalName="sk_territorio" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave substituta da dimensão território</remarks>
+    </column>
+    <column id="COL60" populated="true" UUID="35328795-efa2-483c-ae86-c1b06c78ec29" autoIncrement="false" autoIncrementSequenceName="dim_territorio_nk_territorio_seq" defaultValue="" name="nk_territorio" nullable="0" physicalName="nk_territorio" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da tabela de origem (territoryid)</remarks>
+    </column>
+    <column id="COL61" populated="true" UUID="d7f47aee-3362-489a-a16b-3dcf133cb034" autoIncrement="false" autoIncrementSequenceName="dim_territorio_nome_seq" defaultValue="" name="nome" nullable="1" physicalName="nome" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Nome do território (name)</remarks>
+    </column>
+    <column id="COL62" populated="true" UUID="a057c7ef-8560-4e2a-8e70-40125801309c" autoIncrement="false" autoIncrementSequenceName="dim_territorio_codigo_pais_seq" defaultValue="" name="codigo_pais" nullable="1" physicalName="codigo_pais" precision="3" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Código do país do território (countryregioncode)</remarks>
+    </column>
+    <column id="COL63" populated="true" UUID="257fe784-a20c-4ae0-be62-587cccddec53" autoIncrement="false" autoIncrementSequenceName="dim_territorio_grupo_seq" defaultValue="" name="grupo" nullable="1" physicalName="grupo" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Grupo do território (group)</remarks>
+    </column>
+    <column id="COL64" populated="true" UUID="5de972fb-6f4d-48d5-b955-f5e19771368e" autoIncrement="false" autoIncrementSequenceName="dim_territorio_data_carga_seq" defaultValue="" name="data_carga" nullable="0" physicalName="data_carga" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks>Data da carga da dimensão</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB583" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB582" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB584" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX65" populated="true" UUID="aa22cd84-68e3-42ab-8b14-8a4c14464bb4" clustered="false" name="dim_territorio_pk" physicalName="dim_territorio_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC66" populated="true" UUID="6e1dfd75-3e95-4ff5-b9e5-eea11e94ef7f" ascendingOrDescending="UNSPECIFIED" column-ref="COL59" name="sk_territorio" physicalName="sk_territorio" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB67" populated="true" UUID="25bb1e8b-7c16-4cb9-bd53-9d8cf4ef2306" name="dim_tempo" objectType="TABLE" physicalName="dim_tempo" >
+   <remarks></remarks>
+   <folder id="FOLTAB671" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL68" populated="true" UUID="7abcd7f2-43ee-4836-b9aa-91e943ea53d0" autoIncrement="true" autoIncrementSequenceName="dim_tempo_sk_tempo_seq" defaultValue="" name="sk_tempo" nullable="0" physicalName="sk_tempo" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave sustituta da dimensão tempo</remarks>
+    </column>
+    <column id="COL69" populated="true" UUID="4d680f8c-1e41-4b03-bf2d-7bba87ae4589" autoIncrement="false" autoIncrementSequenceName="dim_tempo_data_seq" defaultValue="" name="data" nullable="0" physicalName="data" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks>Data de referência da dimensão tempo</remarks>
+    </column>
+    <column id="COL70" populated="true" UUID="ef26f61b-1bc1-480f-876c-08a6f276badd" autoIncrement="false" autoIncrementSequenceName="dim_tempo_dia_seq" defaultValue="" name="dia" nullable="0" physicalName="dia" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Dia da data de referência</remarks>
+    </column>
+    <column id="COL71" populated="true" UUID="4672ac24-ab7a-4a68-91a3-6388dc675997" autoIncrement="false" autoIncrementSequenceName="dim_tempo_mes_seq" defaultValue="" name="mes" nullable="0" physicalName="mes" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Mês da data de referência</remarks>
+    </column>
+    <column id="COL72" populated="true" UUID="1e57d25f-d84d-4168-ae92-6ca70b8def7d" autoIncrement="false" autoIncrementSequenceName="dim_tempo_ano_seq" defaultValue="" name="ano" nullable="0" physicalName="ano" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Ano da data de referência</remarks>
+    </column>
+    <column id="COL73" populated="true" UUID="f5869a53-c26a-479f-a961-c4cb28675503" autoIncrement="false" autoIncrementSequenceName="dim_tempo_nome_dia_seq" defaultValue="" name="nome_dia" nullable="0" physicalName="nome_dia" precision="10" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Nome do dia da semana da data de referência</remarks>
+    </column>
+    <column id="COL74" populated="true" UUID="87d892e1-398d-4bc3-a701-4649d65c069f" autoIncrement="false" autoIncrementSequenceName="dim_tempo_nome_mes_seq" defaultValue="" name="nome_mes" nullable="0" physicalName="nome_mes" precision="15" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Nome do mês da data de referência</remarks>
+    </column>
+    <column id="COL75" populated="true" UUID="91ed3041-8c68-419f-b2ee-7597750dc1d2" autoIncrement="false" autoIncrementSequenceName="dim_tempo_trimestre_seq" defaultValue="" name="trimestre" nullable="0" physicalName="trimestre" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Trimestre da data de referência</remarks>
+    </column>
+    <column id="COL76" populated="true" UUID="034151d9-f5d7-4646-8c1d-c9780c253286" autoIncrement="false" autoIncrementSequenceName="dim_tempo_eh_fim_de_semana_seq" defaultValue="" name="eh_fim_de_semana" nullable="0" physicalName="eh_fim_de_semana" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="16" userDefinedTypeUUID="a26374aa-3026-4bb8-b564-eb2e186dfa5d" >
+     <remarks>Booleano para dizer se é fim de semana ou não</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB673" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB672" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB674" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX77" populated="true" UUID="7023f0ea-c539-4113-b977-78e18b6047b3" clustered="false" name="dim_tempo_pk" physicalName="dim_tempo_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC78" populated="true" UUID="98b2adcc-7891-41b6-9cd0-2c1e06c087f1" ascendingOrDescending="UNSPECIFIED" column-ref="COL68" name="sk_tempo" physicalName="sk_tempo" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB79" populated="true" UUID="7e118b62-cd99-4b2e-ad32-9c068e5d7848" name="dim_promocao" objectType="TABLE" physicalName="dim_promocao" >
+   <remarks></remarks>
+   <folder id="FOLTAB791" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL80" populated="true" UUID="84ec7c52-2873-4110-bdc5-ce0878f6ff52" autoIncrement="true" autoIncrementSequenceName="dim_promocao_sk_promocao_seq" defaultValue="" name="sk_promocao" nullable="0" physicalName="sk_promocao" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave substituta da dimensão promoção</remarks>
+    </column>
+    <column id="COL81" populated="true" UUID="d1b284e4-c7fb-4302-9de8-849f4f7d266d" autoIncrement="false" autoIncrementSequenceName="dim_promocao_nk_promocao_seq" defaultValue="" name="nk_promocao" nullable="0" physicalName="nk_promocao" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks>Chave primária da tabela de origem (specialofferid)</remarks>
+    </column>
+    <column id="COL82" populated="true" UUID="aa503bdd-c25d-459a-876e-68cb447f0801" autoIncrement="false" autoIncrementSequenceName="dim_promocao_descricao_seq" defaultValue="" name="descricao" nullable="1" physicalName="descricao" precision="255" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Descrição da promoção (description)</remarks>
+    </column>
+    <column id="COL83" populated="true" UUID="8afbd0f8-623e-492a-9e10-7c4856dd5a62" autoIncrement="false" autoIncrementSequenceName="dim_promocao_tipo_seq" defaultValue="" name="tipo" nullable="1" physicalName="tipo" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Tipo do desconto (type)</remarks>
+    </column>
+    <column id="COL84" populated="true" UUID="06254652-ab8c-46c4-93ad-cc232918704e" autoIncrement="false" autoIncrementSequenceName="dim_promocao_categoria_seq" defaultValue="" name="categoria" nullable="1" physicalName="categoria" precision="50" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>Categoria do desconto (category)</remarks>
+    </column>
+    <column id="COL85" populated="true" UUID="a45c0f48-663e-4ccd-b619-460291fa06ba" autoIncrement="false" autoIncrementSequenceName="dim_promocao_valor_desconto_porcentagem_seq" defaultValue="" name="valor_desconto_porcentagem" nullable="1" physicalName="valor_desconto_porcentagem" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="8" userDefinedTypeUUID="4fc90970-b2e5-41dd-911c-cc605d87e7a8" >
+     <remarks>Porcentagem do desconto aplicado (discountpct)</remarks>
+    </column>
+    <column id="COL86" populated="true" UUID="0505d9c8-3179-47d3-b00f-2bcb9ea48173" autoIncrement="false" autoIncrementSequenceName="dim_promocao_data_carga_seq" defaultValue="" name="data_carga" nullable="0" physicalName="data_carga" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks>Data da carga da dimensão</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB793" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB792" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB794" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX87" populated="true" UUID="76c03c95-3f51-4200-8782-9c0bf7c2e21e" clustered="false" name="dim_promocao_pk" physicalName="dim_promocao_pk" primaryKeyIndex="true" unique="false" >
+     <index-column id="IDC88" populated="true" UUID="d4090a59-c6e3-4b7f-82ca-dd9cbf8720fc" ascendingOrDescending="UNSPECIFIED" column-ref="COL80" name="sk_promocao" physicalName="sk_promocao" />
+    </index>
+   </folder>
+  </table>
+  <relationships>
+   <relationship id="REL89" populated="true" UUID="9d041f3e-eb4d-4a85-9de7-b0c7a77993d2" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="dim_motivo_venda_fato_venda_fk" physicalName="dim_motivo_venda_fato_venda_fk" pk-table-ref="TAB25" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP90" populated="true" UUID="1df5f498-3b9b-4888-a45b-68394649cd90" fk-column-ref="COL9" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL26" />
+   </relationship>
+   <relationship id="REL91" populated="true" UUID="a6210963-829e-49d2-87f3-8359d40f4236" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="dim_cliente_fato_venda_fk" physicalName="dim_cliente_fato_venda_fk" pk-table-ref="TAB33" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP92" populated="true" UUID="e86e91f1-91fb-46e3-a191-989455603dab" fk-column-ref="COL8" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL34" />
+   </relationship>
+   <relationship id="REL93" populated="true" UUID="ee133d39-98e6-4ba2-a99c-495889b0eb90" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="dim_cartao_credito_fato_venda_fk" physicalName="dim_cartao_credito_fato_venda_fk" pk-table-ref="TAB41" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP94" populated="true" UUID="ce24e90d-2457-4508-8ebf-d307e8c0d372" fk-column-ref="COL7" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL42" />
+   </relationship>
+   <relationship id="REL95" populated="true" UUID="8998be5c-69c7-488a-9677-54849e951b4f" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="dim_moeda_fato_venda_fk" physicalName="dim_moeda_fato_venda_fk" pk-table-ref="TAB48" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP96" populated="true" UUID="ad093c95-993a-4f57-b9e6-0f30118ec55e" fk-column-ref="COL6" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL49" />
+   </relationship>
+   <relationship id="REL97" populated="true" UUID="884a4fb4-e374-4019-972b-89b1bfd8fd9e" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="dim_territorio_fato_venda_fk1" physicalName="dim_territorio_fato_venda_fk1" pk-table-ref="TAB58" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP98" populated="true" UUID="12acdb3f-238b-4f73-82fb-77a383487e0c" fk-column-ref="COL5" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL59" />
+   </relationship>
+   <relationship id="REL99" populated="true" UUID="1af1d64d-255e-49ab-9aac-163cd5bdbf4c" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="dim_tempo_fato_venda_fk" physicalName="dim_tempo_fato_venda_fk" pk-table-ref="TAB67" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP100" populated="true" UUID="c7599469-9cbb-4afd-afc5-d73824b25124" fk-column-ref="COL4" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL68" />
+   </relationship>
+   <relationship id="REL101" populated="true" UUID="0e188155-13a9-4fb6-b136-94e6798c40bc" deferrability="7" deleteRule="3" fk-table-ref="TAB1" fkCardinality="7" identifying="true" name="dim_promocao_fato_venda_fk" physicalName="dim_promocao_fato_venda_fk" pk-table-ref="TAB79" pkCardinality="2" updateRule="3" >
+    <column-mapping id="CMP102" populated="true" UUID="839fa015-2de7-43cf-9750-edd2ff0eb9d5" fk-column-ref="COL3" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL80" />
+   </relationship>
+  </relationships>
+ </target-database>
+ <ddl-generator type="ca.sqlpower.architect.ddl.GenericDDLGenerator" allow-connection="true"> </ddl-generator>
+ <liquibase-settings useSeparateChangeSets="false" generateId="false" idStart="1"/>
+ <create-kettle-job-settings filePath="" jobName="" schemaName="" kettleJoinType="0" savingToFile="true" />
+ <play-pen zoom="0.9999999999999999" viewportX="0" viewportY="0" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
+  <table-pane table-ref="TAB1" x="444" y="202" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB25" x="203" y="621" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB33" x="105" y="420" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB41" x="628" y="637" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB48" x="826" y="193" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB58" x="847" y="423" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB67" x="81" y="166" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB79" x="438" y="20" bgColor="0xeeeeee" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-link relationship-ref="REL91" pkConnection="0.8823529411764706" fkConnection="0.7002967359050445" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL89" pkConnection="0.9559471365638766" fkConnection="0.29130434782608694" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
+  <table-link relationship-ref="REL93" pkConnection="0.2445414847161572" fkConnection="0.7608695652173914" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
+  <table-link relationship-ref="REL95" pkConnection="0.2631578947368421" fkConnection="0.22551928783382788" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL97" pkConnection="0.336283185840708" fkConnection="0.5905044510385756" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL99" pkConnection="0.4397163120567376" fkConnection="0.19287833827893175" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL101" pkConnection="0.8495145631067961" fkConnection="0.18695652173913044" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+ </play-pen>
+ <critic-manager>
+  <critic-grouping platformType="Generic" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.PrimaryKeyCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.RelationshipMappingTypeCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.EmptyRelationshipCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.AlphaNumericNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.AlphaNumericSequenceNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SetDefaultOnColumnWithNoDefaultCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SetNullOnNonNullableColumnCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.DuplicateNameCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="DB2" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.DB2UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="H2" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.H2UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="HSQLDB" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.HSQLDBUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="MySQL" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLCommentCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLReservedWordsCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="Oracle" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OraclePhysicalNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OracleReservedWordsCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OracleUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="PostgreSQL" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.PostgreSQLReservedWordsCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServerUnsupportedFeaturesCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServerReservedWordsCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server 2000" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServer2000UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server 2005" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServer2005UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+ </critic-manager>
+ <profiles topNCount="10">
+  </profiles>
+  <olap>
+  </olap>
+  <olap-gui>
+  </olap-gui>
+</architect-project>

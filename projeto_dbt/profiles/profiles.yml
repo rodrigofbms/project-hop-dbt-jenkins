@@ -1,0 +1,34 @@
+dbt_project_data_speed:
+  outputs:
+
+    dev:
+      dbname: postgres-dev
+      host: dfs-postgres-dw
+      pass: postgres
+      port: 5432
+      schema: silver
+      threads: 1
+      type: postgres
+      user: postgres
+
+    qa:
+      dbname: postgres-qa
+      host: dfs-postgres-dw
+      pass: postgres
+      port: 5432
+      schema: silver
+      threads: 1
+      type: postgres
+      user: postgres
+
+    prd:
+      dbname: postgres
+      host: dfs-postgres-dw
+      pass: postgres
+      port: 5432
+      schema: silver
+      threads: 1
+      type: postgres
+      user: postgres
+
+  target: dev

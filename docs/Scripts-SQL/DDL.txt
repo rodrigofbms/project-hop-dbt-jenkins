@@ -1,0 +1,92 @@
+-- motivo_venda.sql
+select mv.salesreasonid, 
+pm.salesorderid,
+mv."name",
+mv.reasontype
+from bronze.motivo_venda mv
+inner join bronze.pedido_venda_motivo_venda pm on mv.salesreasonid  = pm.salesreasonid
+
+
+-- loja.sql (não possui nenhum relacionamento com as tabelas vendedor, cota_vendedor e territorio_venda_historico)
+SELECT salespersonid,
+"name",
+demographics
+FROM bronze.loja
+
+
+
+
+-- cliente.sql
+select c.customerid,
+l."name" as name_store,
+tv."name" as name_territory,
+tv."group"
+from bronze.cliente c
+inner join bronze.territorio_venda tv on c.territoryid = tv.territoryid
+inner join bronze.loja l on c.storeid = l.businessentityid
+
+
+
+
+-- cartao_credito.sql
+select creditcardid,
+cardtype,
+cardnumber,
+expmonth,
+expyear
+from bronze.cartao_credito
+
+
+
+-- moeda.sql
+select mtc.currencyrateid,
+mtc.fromcurrencycode,
+mtc.tocurrencycode,
+mp.countryregioncode as tocountryregioncode,
+mtc.averagerate
+from bronze.moeda_taxa_cambio mtc 
+inner join bronze.moeda_pais mp on mtc.tocurrencycode = mp.currencycode
+
+
+
+-- territorio.sql
+SELECT territoryid,
+rowguid,
+countryregioncode,
+"name",
+"group",
+salesytd,
+saleslastyear,
+costytd,
+costlastyear,
+modifieddate
+from bronze.territorio_venda
+
+
+
+
+-- venda.sql
+select
+dv.salesorderid,
+dv.salesorderdetailid,
+cv.customerid,
+cv.territoryid,
+cv.shipmethodid,
+COALESCE(cv.currencyrateid, -1) as currencyrateid,
+dv.orderqty,
+dv.productid,
+dv.specialofferid,
+dv.unitprice,
+dv.unitpricediscount,
+dv.rowguid,
+dv.modifieddate,
+cv.orderdate,
+cv.shipdate,
+cv.duedate,
+cv.status,
+cv.taxamt,
+cv.freight,
+cv.totaldue
+from bronze.detalhe_venda dv
+inner join bronze.cabecalho_venda cv
+on dv.salesorderid = cv.salesorderid

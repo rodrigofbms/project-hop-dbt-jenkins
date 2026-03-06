@@ -1,0 +1,14 @@
+# Volumes de dados (Postgres)
+postgres_dw/db_data_dw/
+postgres-adventure/db_data/
+
+# Jenkins
+jenkins_home/jenkins/
+
+# Arquivos temporários
+*.log
+*.tmp
+
+# OS
+.DS_Store
+stress_venda.sql

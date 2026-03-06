@@ -1,0 +1,298 @@
+version: 2
+
+# Para identificar a linhagem das tabelas
+sources:
+  - name: fonte_bronze
+    schema: bronze
+    tables:
+      - name: cabecalho_venda
+        description: Tabela das vendas da camada bronze
+
+      - name: detalhe_venda
+        description: Tabela de detalhes das vendas da camada bronze
+
+      - name: carrinho_compras
+        description: Tabela dos carrinhos de comprar da camada bronze
+
+      - name: cartao_credito
+        description: Tabela dos cartões de créditos cadastros da camada bronze
+
+      - name: cartao_credito_pessoa
+        description: Tabela da relação entre o cartão de crédito e a pessoa da camada bronze
+
+      - name: cliente
+        description: Tabela de clientes que realizaram a venda na camada bronze
+
+      - name: cota_vendedor
+        description: Tabela das cotas das vendas por vendedor na camada bronze
+
+      - name: loja
+        description: Tabela das lojas cadastradas na camada bronze
+      
+      - name: moeda
+        description: Tabela das moedas cadastradas na camada bronze
+
+      - name: moeda_pais
+        description: Tabela das relações entre a moeda e o país de origem na camada bronze
+
+      - name: moeda_taxa_cambio
+        description: Tabela das taxas de câmbio em relação as moedas na camada bronze (USD -> ?)
+
+      - name: motivo_venda
+        description: Tabela dos motivos da venda na camada bronze
+
+      - name: pedido_venda_motivo_venda
+        description: Tabela das relações entre o pedido e o motivo da venda na camada bronze
+
+      - name: promocao
+        description: Tabela das promoções cadastras na camada bronze
+      
+      - name: promocao_produto
+        description: Tabela das relações entre promocao e produto na camada bronze
+      
+      - name: taxa_venda
+        description: Tabela da taxas das vendas na camada bronze
+      
+      - name: territorio_venda
+        description: Tabela dos territórios cadastradas na camada bronze
+      
+      - name: territorio_venda_historico
+        description: Tabela dos históricos dos territórios cadastrados na camada bronze
+
+      - name: vendedor
+        description: Tabela dos vendedores cadastrados na camada bronze
+
+
+models:
+  - name: venda
+    description: Tabela com os dados de vendas
+    columns:
+      - name: salesorderid
+        description: Id de ordem da venda
+        tests:
+          - not_null
+        data_type: int
+
+      - name: salesorderdetailid
+        description: Id de detalhe da venda
+        tests:
+          - unique
+          - not_null
+        data_type: int
+
+      - name: productid
+        description: Id do produto vendido
+        tests:
+          - not_null
+        data_type: int
+
+      - name: currencyrateid
+        description: Id da taxa de conversão da moeda
+        tests:
+          - not_null
+        data_type: int
+
+      - name: customerid
+        description: Id do cliente que realizou o pedido
+        tests:
+          - not_null
+        data_type: int
+
+      - name: territoryid
+        description: Id do território de onde aconteceu a venda
+        tests:
+          - not_null
+        data_type: int
+
+      - name: shipmethodid
+        description: Id do método de envio
+
+      - name: specialofferid
+        description: Id da promoção especial aplicada caso tenha
+
+      - name: rowguid
+        description: Id global exclusivo desse registro na venda
+        tests:
+          - unique
+
+      - name: orderqty
+        description: Quantidade solicitada do produto
+
+      - name: unitprice
+        description: Preço unitário do produto no momento da venda
+
+      - name: unitpricediscount
+        description: Desconto no preço unitário do produto
+
+      - name: taxamt
+        description: Valor total das taxas
+
+      - name: freight
+        description: Valor total do frete de entrega
+
+      - name: totaldue
+        description: Valor total da venda
+
+      - name: status
+        description: Status do pedido (1 = em processamento, 5 = enviado, etc)
+
+      - name: modifieddate
+        description: Data da última modificação do registro
+
+      - name: orderdate
+        description: Data da ordem do pedido
+
+      - name: duedate
+        description: Data de vencimento da entrega do pedido
+
+      - name: shipdate
+        description: Data do envio do pedido
+  
+
+
+  - name: territorio
+    description: Tabela com os territórios cadastrados
+    columns:
+      - name: territoryid
+        description: Id do território cadastrado
+        tests:
+          - not_null
+        data_type: int
+
+      - name: rowguid
+        description: Id global exclusivo desse registro      
+
+      - name: countryregioncode
+        description: Código do país
+
+      - name: name
+        description: Nome do país ou da região do país no caso do US
+
+      - name: group
+        description: Nome do continente
+
+      - name: salesytd
+        description: Total de vendas até o momento
+
+      - name: saleslastyear
+        description: Total de vendas no ano passado
+
+      - name: costytd
+        description: Custo total até o momento
+
+      - name: costlastyear
+        description: Custo total no ano passado
+
+      - name: modifieddate
+        description: Data da última modificação
+
+
+
+  - name: motivo_venda
+    description: Tabela com os motivos de cada vendas
+    columns:
+      - name: salesreasonid
+        description: Id do motivo da venda
+        tests:
+          - not_null
+        data_type: int
+
+      - name: salesorderid
+        description: Id do pedido da venda
+        tests:
+          - not_null
+        data_type: int
+
+      - name: name
+        description: nome do motivo da venda
+
+      - name: reasontype
+        description: tipo do motivo da venda
+        
+
+
+  - name: cartao_credito
+    description: Tabela com os dados dos cartões de créditos que realizam as vendas
+    columns:
+      - name: creditcardid
+        description: Id do cartão de crédito
+        tests:
+          - not_null
+        data_type: int
+
+      - name: cardtype
+        description: Tipo do cartão de crédito
+
+      - name: cardnumber
+        description: Número do cartão de crédito
+
+      - name: expmonth
+        description: Mês de vencimento do cartão de crédito
+
+      - name: expyear
+        description: Ano de vencimento do cartão de crédito
+
+
+
+  - name: moeda
+    description: Tabela das taxas de conversão sobe a moeda
+    columns:
+      - name: currencyrateid
+        description: Id da taxa de conversão
+        tests:
+          - not_null
+        data_type: varchar
+
+      - name: fromcurrencycode
+        description: Código da moeda de origem
+
+      - name: tocurrencycode
+        description: Código da moeda de destino
+
+      - name: tocountryregioncode
+        description: Código do país de destino
+
+      - name: averagerate
+        description: Valor da taxa de conversão
+
+
+
+  - name: cliente
+    description: Tabela dos clientes cadastrados
+    columns:
+      - name: customerid
+        description: Id do cliente
+        tests:
+          - not_null
+          - unique
+        data_type: int
+
+      - name: name
+        description: Nome da região do cliente
+
+      - name: group
+        description: Grupo da região do cliente
+
+
+
+  - name: promocao
+    description: Tabela das promoções
+    columns:
+      - name: specialofferid
+        description: Id da taxa de conversão
+        tests:
+          - not_null
+          - unique
+        data_type: int
+
+      - name: description
+        description: Descrição da promoção
+
+      - name: type
+        description: Tipo da promoção
+
+      - name: category
+        description: Categoria da promoção
+
+      - name: discountpct
+        description: Desconto em porcentagem

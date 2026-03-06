@@ -1,0 +1,23 @@
+{
+  "variables" : [ {
+    "name" : "db_name",
+    "value" : "postgres",
+    "description" : ""
+  }, {
+    "name" : "db_port",
+    "value" : "5432",
+    "description" : ""
+  }, {
+    "name" : "db_host",
+    "value" : "dfs-postgres-dw",
+    "description" : ""
+  }, {
+    "name" : "db_pass",
+    "value" : "postgres",
+    "description" : ""
+  }, {
+    "name" : "db_user",
+    "value" : "postgres",
+    "description" : ""
+  } ]
+}

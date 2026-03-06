@@ -1,0 +1,33 @@
+-- Inserindo referencias nulas nas dimensões
+INSERT INTO gold.dim_cliente VALUES(
+'SEM REFERENCIA',
+-1,
+' ',
+' ',
+'1900-01-01'
+);
+
+INSERT INTO gold.dim_motivo_venda VALUES(
+'SEM REFERENCIA',
+-1,
+-1,
+' ',
+' ',
+'1900-01-01'
+);
+
+INSERT INTO gold.dim_cartao_credito VALUES(
+'SEM REFERENCIA',
+-1,
+' ',
+'1900-01-01'
+);
+
+INSERT INTO gold.dim_moeda VALUES(
+'SEM REFERENCIA',
+-1,
+' ',
+' ',
+0,
+'1900-01-01'
+);

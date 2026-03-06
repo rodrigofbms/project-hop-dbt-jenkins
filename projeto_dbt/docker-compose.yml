@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  dbt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: imgdbt-hopdbt
+    container_name: dbt-hopdbt
+    ports:
+      - "8098:8080"
+    volumes:
+      - ./dbt:/dbt
+      - ./profiles:/root/.dbt/
+      - ~/.gcp/poc:/root/.gcp:ro
+    entrypoint: ["tail", "-f", "/dev/null"]
+    networks:
+      - hopdbt-network
+
+networks:
+  hopdbt-network:
+    external: true

@@ -1,0 +1,64 @@
+create view vw_vendas_temp as (
+
+select 
+ distinct fato_venda.nk_venda as id_venda,
+ dim_cliente.nk_cliente as id_cliente,
+ dim_territorio.codigo_pais as pais_venda,
+ dim_territorio.grupo as continente_venda,
+ dim_cartao_credito.tipo_cartao as bandeira_cartao,
+ dim_moeda.moeda_origem,
+ dim_moeda.moeda_destino,
+ fato_venda.subtotal,
+ fato_venda.taxa,
+ fato_venda.frete,
+ fato_venda.valor_total,
+ dt_pedido.data_referencia as data_pedido,
+ dt_envio.data_referencia as data_envio,
+ dt_entrega.data_referencia as data_entrega
+from gold.fato_venda
+inner join gold.dim_tempo dt_pedido on fato_venda.sk_data_pedido = dt_pedido.sk_tempo
+inner join gold.dim_tempo dt_envio on fato_venda.sk_data_envio = dt_envio.sk_tempo
+inner join gold.dim_tempo dt_entrega on fato_venda.sk_data_entrega = dt_entrega.sk_tempo
+inner join gold.dim_cliente on dim_cliente.sk_cliente  = fato_venda.sk_cliente 
+inner join gold.dim_territorio on dim_territorio.sk_territorio  = fato_venda.sk_territorio
+inner join gold.dim_cartao_credito on dim_cartao_credito.sk_cartao_credito = fato_venda.sk_cartao_credito
+inner join gold.dim_moeda on dim_moeda.sk_moeda = fato_venda.sk_moeda
+order by  fato_venda.nk_venda ASC
+
+)
+
+
+create view vw_detalhe_vendas_temp as (
+
+select 
+ fato_venda.nk_venda as id_venda,
+ dim_cliente.nk_cliente as id_cliente,
+ fato_venda.nk_produto as id_produto,
+ fato_venda.qtd_produto,
+ fato_venda.preco_unitario_produto,
+ dim_promocao.descricao as descricao_promocao,
+ dim_promocao.tipo as tipo_promocao,
+ dim_territorio.codigo_pais as pais_venda,
+ dim_territorio.grupo as continente_venda,
+ dim_moeda.moeda_origem,
+ dim_moeda.moeda_destino,
+ dim_motivo_venda.nome_motivo as motivo_venda,
+ fato_venda.subtotal,
+ fato_venda.taxa,
+ fato_venda.frete,
+ fato_venda.valor_total,
+ dt_pedido.data_referencia as data_pedido,
+ dt_envio.data_referencia as data_envio,
+ dt_entrega.data_referencia as data_entrega
+ from gold.fato_venda
+ inner join gold.dim_tempo dt_pedido on fato_venda.sk_data_pedido = dt_pedido.sk_tempo
+ inner join gold.dim_tempo dt_envio on fato_venda.sk_data_envio = dt_envio.sk_tempo
+ inner join gold.dim_tempo dt_entrega on fato_venda.sk_data_entrega = dt_entrega.sk_tempo
+ inner join gold.dim_moeda on dim_moeda.sk_moeda = fato_venda.sk_moeda
+ inner join gold.dim_cliente on dim_cliente.sk_cliente  = fato_venda.sk_cliente
+ inner join gold.dim_territorio on dim_territorio.sk_territorio  = fato_venda.sk_territorio
+ inner join gold.dim_motivo_venda on  dim_motivo_venda.sk_motivo_venda = fato_venda.sk_motivo_venda
+ inner join gold.dim_promocao on dim_promocao.sk_promocao = fato_venda.sk_promocao
+order by  fato_venda.nk_venda ASC
+
+)

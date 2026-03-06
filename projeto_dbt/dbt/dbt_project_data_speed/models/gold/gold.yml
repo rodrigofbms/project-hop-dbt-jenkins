@@ -1,0 +1,217 @@
+version: 2
+
+models: 
+  - name: dim_cartao_credito
+    description: Dimensão dos cartões de créditos que realizam as vendas
+    columns:
+      - name: sk_cartao_credito
+        description: Chave susbtituta da dimensão cartão de crédito
+        data_type: text
+      
+      - name: nk_cartao_credito
+        description: Chave primaria da tabela de origem (creditcardid)
+
+      - name: tipo_cartao
+        description: Tipo do cartão (cardtype)
+
+      - name: data_carga
+        description: Data da carga da dimensão (Current_date)
+        date_type: date
+
+
+
+  - name: dim_cliente
+    description: Dimensão dos cliente que realizam vendas
+    columns:
+      - name: sk_cliente
+        description: Chave substituda da dimensão cliente
+        data_type: text
+
+      - name: nk_cliente
+        description: Chave primária da tabela de origem (customerid)
+
+      - name: nome_loja
+        description: Nome da loja que é cliente da tabela loja (loja.name)
+
+      - name: nome_territorio
+        description: Nome do território do cliente (territorio_venda.name)
+
+      - name: data_carga
+        description: Data da carga da dimensão (Current_date)
+        date_type: date
+
+
+
+  - name: dim_motivo_venda
+    description: Dimensão dos motivos das vendas
+    columns:
+      - name: sk_motivo_venda
+        description: Chave substituta da tabela motivo venda
+        data_type: text
+
+      - name: nk_motivo_venda
+        description: Chave primária da tabela (salesreasonid)
+
+      - name: nome_motivo
+        description: Nome do motivo da venda (name)
+
+      - name: tipo_motivo
+        description: Tipo do motivo da venda (reasontype)
+
+      - name: data_carga
+        description: Data da carga da dimensão
+        date_type: date
+
+
+
+  - name: dim_territorio
+    description: Dimensão dos territórios que aconteceram as vendas
+    columns:
+      - name: sk_territorio
+        description: Chave substituta da dimensão território
+        data_type: text
+
+      - name: nk_territorio
+        description: Chave primária da tabela de origem (territoryid)
+
+      - name: nome_territorio
+        description: Nome do território (name)
+
+      - name: codigo_pais
+        description: Código do país do território (countryregioncode)
+
+      - name: grupo
+        description: Grupo do território (group)
+
+      - name: data_carga
+        description: Data da carga da dimensão
+        date_type: date
+
+
+
+  - name: dim_moeda
+    description: Dimensão dos moedas que tiveram conversão
+    columns:
+      - name: sk_moeda
+        description: Chave substituta da dimensão moeda
+        data_type: text
+
+      - name: nk_moeda
+        description: Chave primária da tabela de origem (currencyrateid)
+
+      - name: moeda_origem
+        description: Moeda de origem da conversão (fromcurrencycode)
+
+      - name: moeda_destino
+        description: Moeda de destino da conversão (tocurrencycode)
+
+      - name: pais_destino
+        description: País da moeda de destino (countryregioncode)
+
+      - name: valor_conversao
+        description: Valor da taxa de conversão da moeda de origem para a moeda de destino (averagerate)
+
+      - name: data_carga
+        description: Data da carga da dimensão
+        date_type: date
+
+
+
+  - name: dim_tempo
+    description: Dimensão com as referências temporais
+    columns:
+      - name: sk_tempo
+        description: Chave substituta da dimensão tempo
+        data_type: text
+
+      - name: data_referencia
+        description: Data de referência da dimensão tempo
+        date_type: date
+
+      - name: dia
+        description: Dia da data de referência
+
+      - name: mes
+        description: Mês da data de referência
+
+      - name: ano
+        description: Ano da data de referência
+
+      - name: nome_dia
+        description: Nome do dia da semana da data de referência
+
+      - name: nome_mes
+        description: Nome do mês da data de referência
+
+      - name: trimestre
+        description: Trimestre da data de referência
+
+      - name: eh_fim_de_semana
+        description: Se a data de referência caiu em um fim de semana
+        data_type: bool
+
+
+
+  - name: fato_venda
+    description: Dimensão com as referências temporais
+    columns:
+      - name: sk_venda
+        description: Chave substituta da fato venda
+        data_type: text
+
+      - name: nk_venda
+        description: Chave primária da tabela de origem (salesorderid)
+
+      - name: nk_detalhe_venda
+        description: Chave primária da tabela de origem da detalhe venda (salesorderdetailid)
+
+      - name: sk_cliente
+        description: Chave estrangeira da dimensão cliente
+
+      - name: sk_motivo_venda
+        description: Chave estrangeira da tabela motivo_venda
+
+      - name: sk_cartao_credito
+        description: Chave estrangeira da dimensão cartao_credito
+
+      - name: sk_territorio
+        description: Chave primária da dimensão território
+
+      - name: sk_moeda
+        description: Chave estrangeira da dimensão moeda
+
+      - name: sk_promocao
+        description: Chave estrangeira da dimensão promoção
+
+      - name: nk_produto
+        description: Chave da tabela de produto (productid)
+
+      - name: preco_unitario_produto
+        description: Preço unitário do produto vendido (unitprice)
+
+      - name: preco_desconto_produto
+        description: Valor depois do desconto no preço unitário do produto (unitpricediscount)
+
+      - name: qtd_produto
+        description: Quantidade do produto vendido (orderqty)
+
+      - name: subtotal
+        description: Subtotal da venda (subtotal)
+
+      - name: taxa
+        description: Valor total das taxas da venda (taxamt)
+
+      - name: frete
+        description: valor total do frete da venda (Freight)
+
+      - name: valor_total
+        description: Valor total da venda (totaldue)
+
+      - name: sk_data_pedido
+        description: Data do pedido da venda relacionado com a dimensão tempo (orderdate)
+
+      - name: sk_data_envio
+        description: Data de envio da venda relacionado com a dimensão tempo (shipdate)
+
+      - name: sk_data_entrega
+        description: Data de entrega da venda relacionado com a dimensão tempo (duedate)

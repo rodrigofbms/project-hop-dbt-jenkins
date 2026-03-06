@@ -1,0 +1,93 @@
+services:
+  hop-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hopweb-dataspeed
+    container_name: dfs-hop
+    user: "0:0"
+    environment:
+      - HOP_PROJECT_FOLDER=/usr/local/tomcat/webapps/ROOT/project
+      - HOP_PROJECT_NAME=data_speed
+      - HOP_ENVIRONMENT_NAME=dev
+      - HOP_ENVIRONMENT_CONFIG_FILE_NAME_PATHS=/usr/local/tomcat/webapps/ROOT/config/data_speed-dev.json
+      - HOP_ENVIRONMENT-PURPOSE=Development
+      - HOP_CONFIG_FOLDER=/usr/local/tomcat/webapps/ROOT/config
+      - HOP_WEB_THEME=light
+    ports:
+      - "8085:8080"
+    volumes:
+      - ./projeto_hop:/usr/local/tomcat/webapps/ROOT/project
+      - ./projeto_hop:/project
+      - ./config_hop:/usr/local/tomcat/webapps/ROOT/config
+      - ~/.aws:/root/.aws:ro
+      - ~/.gcp/poc:/root/.gcp:ro
+    networks:
+      - dfs-network
+
+  jenkins:
+    build:
+      context: ./jenkins_home
+      dockerfile: Dockerfile
+    image: jenkins-dataspeed
+    container_name: dfs-jenkins
+    ports:
+      - "8095:8080"
+      - "50000:50000"
+    volumes:
+      - ./jenkins_home/jenkins:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - JENKINS_OPTS=--httpPort=8080
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    networks:
+      - dfs-network
+
+  dbt:
+    build:
+      context: ./projeto_dbt
+      dockerfile: Dockerfile
+    image: dbt-dataspeed
+    container_name: dfs-dbt
+    ports:
+      - "8098:8080"
+    volumes:
+      - ./projeto_dbt/dbt:/dbt
+      - ./projeto_dbt/profiles:/root/.dbt/
+      - ~/.gcp/poc:/root/.gcp:ro
+    entrypoint: ["tail", "-f", "/dev/null"]
+    networks:
+      - dfs-network
+
+  db_adventure:
+    build:
+      context: ./postgres-adventure
+      dockerfile: Dockerfile
+    image: dfs-postgres-adventure
+    container_name: dfs-postgres-src
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5437:5432"
+    volumes:
+      - ./postgres-adventure/db_data:/var/lib/postgresql/data
+    networks:
+      - dfs-network
+
+  db_dw:
+    image: timescale/timescaledb:latest-pg16
+    container_name: dfs-postgres-dw
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5444:5432"
+    volumes:
+      - ./postgres_dw/db_data_dw:/var/lib/postgresql/data
+    networks:
+      - dfs-network
+
+networks:
+  dfs-network:
+    external: true
